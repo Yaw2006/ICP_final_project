@@ -1,0 +1,153 @@
+@startuml UARMS_Class
+skinparam classAttributeIconSize 0
+
+abstract class Person {
+  # personId : int
+  # firstName : string
+  # lastName : string
+  # dateOfBirth : Date
+  # gender : string
+  # email : string
+  # phone : string
+  # address : string
+  # nationality : string
+  + getFullName() : string
+  + {abstract} getRole() : string
+  + {abstract} displayInfo() : void
+}
+
+class Student {
+  - studentIndex : string
+  - admissionDate : Date
+  - yearGroup : int
+  - guardianName : string
+  - guardianPhone : string
+  - previousSchool : string
+  + getRole() : string
+  + displayInfo() : void
+  + calculateGPA() : double
+}
+
+class Faculty {
+  - staffId : string
+  - rank : string
+  - qualification : string
+  - hireDate : Date
+  + getRole() : string
+  + displayInfo() : void
+}
+
+class AdminStaff {
+  - staffId : string
+  - position : string
+  - hireDate : Date
+  + getRole() : string
+  + displayInfo() : void
+}
+
+class UserAccount {
+  - username : string
+  - passwordHash : string
+  - role : Role
+  - isActive : bool
+  + authenticate(pw) : bool
+  + hasPermission(action) : bool
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+  ADMIN
+  SYSADMIN
+}
+
+class Department {
+  - deptId : int
+  - name : string
+  - headFacultyId : int
+}
+
+class Programme {
+  - programmeId : int
+  - name : string
+  - requiredCredits : int
+  - durationYears : int
+}
+
+class Course {
+  - courseCode : string
+  - title : string
+  - creditHours : int
+  - level : int
+}
+
+class Semester {
+  - semesterId : int
+  - academicYear : string
+  - term : int
+  - maxCredits : int
+}
+
+class Enrollment {
+  - enrollmentId : int
+  - status : string
+  - registeredOn : Date
+}
+
+class Grade {
+  - gradeId : int
+  - score : double
+  - letter : string
+  - gradePoint : double
+}
+
+class Fee {
+  - feeId : int
+  - amountDue : double
+  - amountPaid : double
+  - paymentDate : Date
+}
+
+class Transcript {
+  + generate(student) : string
+}
+
+class GraduatingList {
+  + generate(programme, year) : vector<Entry>
+  + classify(gpa) : string
+}
+
+class DatabaseManager {
+  + connect() : bool
+  + execute(sql) : bool
+  + query(sql) : ResultSet
+}
+
+Person <|-- Student
+Person <|-- Faculty
+Person <|-- AdminStaff
+
+Person "1" -- "0..1" UserAccount : has >
+UserAccount --> Role
+
+Department "1" o-- "*" Programme : offers
+Department "1" o-- "*" Course : owns
+Department "1" o-- "*" Faculty : employs
+Programme "1" o-- "*" Student : enrols
+Programme "*" -- "*" Course : requires
+Course "*" -- "*" Course : prerequisite
+
+Student "1" -- "*" Enrollment
+Course "1" -- "*" Enrollment
+Semester "1" -- "*" Enrollment
+Faculty "1" -- "*" Course : teaches
+Enrollment "1" -- "0..1" Grade : receives >
+Student "1" -- "*" Fee : pays
+Semester "1" -- "*" Fee
+
+Transcript ..> Student
+Transcript ..> Grade
+GraduatingList ..> Student
+GraduatingList ..> Programme
+Student ..> DatabaseManager
+@enduml

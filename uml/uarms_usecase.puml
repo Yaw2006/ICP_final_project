@@ -1,0 +1,46 @@
+@startuml UARMS_UseCase
+left to right direction
+skinparam packageStyle rectangle
+actor Student
+actor Faculty
+actor "Admin Staff" as Admin
+actor "System Admin" as SysAdmin
+
+rectangle "University Academic Record Management System (UARMS)" {
+  usecase "Log in / Log out" as UC_Login
+  usecase "Capture student admission record" as UC_AddStudent
+  usecase "Manage faculty & admin staff records" as UC_ManageStaff
+  usecase "Manage departments, programmes, courses" as UC_ManageAcad
+  usecase "Register for semester courses" as UC_Register
+  usecase "Drop / swap course" as UC_Drop
+  usecase "Assign / update grades" as UC_Grade
+  usecase "View own grades & transcript" as UC_ViewGrades
+  usecase "Record & view fee payments" as UC_Fees
+  usecase "Generate transcript" as UC_Transcript
+  usecase "Generate graduating list" as UC_Graduating
+  usecase "Manage user accounts & roles" as UC_Roles
+  usecase "Check credit cap & prerequisites" as UC_Check
+}
+
+Student --> UC_Login
+Faculty --> UC_Login
+Admin --> UC_Login
+SysAdmin --> UC_Login
+
+Student --> UC_Register
+Student --> UC_Drop
+Student --> UC_ViewGrades
+Student --> UC_Fees
+UC_Register ..> UC_Check : <<include>>
+
+Faculty --> UC_Grade
+
+Admin --> UC_AddStudent
+Admin --> UC_ManageAcad
+Admin --> UC_Fees
+Admin --> UC_Transcript
+Admin --> UC_Graduating
+Admin --> UC_ManageStaff
+
+SysAdmin --> UC_Roles
+@enduml
