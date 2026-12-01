@@ -1,0 +1,11 @@
+# Local config and secrets
+include/db_config.h
+config/db_local.*
+*.env
+
+# Build outputs and IDE files
+build/
+*.exe
+*.o
+*.obj
+.vs/
