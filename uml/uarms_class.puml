@@ -18,6 +18,7 @@ abstract class Person {
 
 class Student {
   - studentIndex : string
+  - programmeId : int
   - admissionDate : Date
   - yearGroup : int
   - guardianName : string
@@ -30,7 +31,8 @@ class Student {
 
 class Faculty {
   - staffId : string
-  - rank : string
+  - deptId : int
+  - academicRank : string
   - qualification : string
   - hireDate : Date
   + getRole() : string
@@ -46,11 +48,13 @@ class AdminStaff {
 }
 
 class UserAccount {
+  - accountId : int
   - username : string
   - passwordHash : string
   - role : Role
   - isActive : bool
-  + authenticate(pw) : bool
+  - createdAt : Timestamp
+  + authenticate(password) : bool
   + hasPermission(action) : bool
 }
 
@@ -79,6 +83,7 @@ class Course {
   - title : string
   - creditHours : int
   - level : int
+  - isActive : bool
 }
 
 class Semester {
@@ -86,12 +91,19 @@ class Semester {
   - academicYear : string
   - term : int
   - maxCredits : int
+  - isRegistrationOpen : bool
 }
 
 class Enrollment {
   - enrollmentId : int
-  - status : string
+  - status : EnrollmentStatus
   - registeredOn : Date
+}
+
+enum EnrollmentStatus {
+  REGISTERED
+  DROPPED
+  COMPLETED
 }
 
 class Grade {
@@ -99,6 +111,7 @@ class Grade {
   - score : double
   - letter : string
   - gradePoint : double
+  - gradedAt : Timestamp
 }
 
 class Fee {
@@ -117,10 +130,20 @@ class GraduatingList {
   + classify(gpa) : string
 }
 
-class DatabaseManager {
-  + connect() : bool
-  + execute(sql) : bool
-  + query(sql) : ResultSet
+class DatabaseManager <<Singleton>> {
+  + {static} instance() : DatabaseManager&
+  + connect(cfg) : bool
+  + disconnect() : void
+  + isConnected() : bool
+  + execute(sql, params) : int
+  + query(sql, params) : ResultSet
+  + lastInsertId() : uint64
+  + beginTransaction() : bool
+  + commit() : bool
+  + rollback() : bool
+  + hashPassword(plain) : string
+  + lastError() : string
+  + lastErrorCode() : int
 }
 
 Person <|-- Student
@@ -129,10 +152,12 @@ Person <|-- AdminStaff
 
 Person "1" -- "0..1" UserAccount : has >
 UserAccount --> Role
+Enrollment --> EnrollmentStatus
 
 Department "1" o-- "*" Programme : offers
 Department "1" o-- "*" Course : owns
 Department "1" o-- "*" Faculty : employs
+Department "0..1" --> "1" Faculty : headed by
 Programme "1" o-- "*" Student : enrols
 Programme "*" -- "*" Course : requires
 Course "*" -- "*" Course : prerequisite
@@ -140,8 +165,9 @@ Course "*" -- "*" Course : prerequisite
 Student "1" -- "*" Enrollment
 Course "1" -- "*" Enrollment
 Semester "1" -- "*" Enrollment
-Faculty "1" -- "*" Course : teaches
+Faculty "0..1" -- "*" Course : teaches
 Enrollment "1" -- "0..1" Grade : receives >
+Faculty "0..1" -- "*" Grade : graded by
 Student "1" -- "*" Fee : pays
 Semester "1" -- "*" Fee
 
@@ -150,4 +176,7 @@ Transcript ..> Grade
 GraduatingList ..> Student
 GraduatingList ..> Programme
 Student ..> DatabaseManager
+Faculty ..> DatabaseManager
+Course ..> DatabaseManager
+Enrollment ..> DatabaseManager
 @enduml
