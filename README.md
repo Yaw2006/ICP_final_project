@@ -1,4 +1,4 @@
-# UARMS: University Academic Record Management System
+﻿# UARMS: University Academic Record Management System
 
 CS313 Intermediate Computer Programming, semester project.
 
@@ -33,12 +33,15 @@ Entities: Person (abstract) with Student, Faculty and AdminStaff; UserAccount an
 
 ## Setup
 
-> Hariel: fill in this section once the connector is chosen.
-
 1. Install MySQL Server and MySQL Workbench.
-2. Create the database by running `database/schema.sql`, then `database/seed.sql` for test data.
-3. Copy `db_config.example.h` to `db_config.h` and enter your own MySQL host, user and password. `db_config.h` is ignored by Git and must never be committed.
-4. Build the project: *(add IDE or compiler steps and connector library setup here)*.
+2. Create the database by running `database/schema.sql`, then `database/seed.sql` for test data, then `database/app_user.sql` (creates the `uarms_app` account the program uses; change `change_me` to your own password first).
+3. Copy `include/db_config.example.h` to `include/db_config.h` and enter your own MySQL host, user and password. `db_config.h` is ignored by Git and must never be committed.
+4. Install **MySQL Connector/C++ 8.x** (JDBC API) from dev.mysql.com.
+   - Visual Studio: Project > Properties > C++ > General > Additional Include Directories: add the connector `include` folder and this repo's `include/`. Linker > General > Additional Library Directories: add the connector `lib64/vs14` folder. Linker > Input: add `mysqlcppconn.lib`. Language standard: **C++17**. Copy `mysqlcppconn-*.dll` next to the .exe.
+   - g++ (Linux/Mac): `g++ -std=c++17 -Iinclude src/*.cpp -lmysqlcppconn`
+5. Check the connection: build `tests/db_smoke_test.cpp` together with `src/DatabaseManager.cpp`. It should print `connected` and `login ok, role=ADMIN`.
+
+Demo logins (from seed.sql): admin1/admin123, kmensah/faculty123, s2024001/student123. Table and column names for the team are in `docs/database_notes.md`.
 
 ## Git workflow
 
