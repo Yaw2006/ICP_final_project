@@ -17,7 +17,7 @@ A C++ (OOP) application with a MySQL backend that replaces Ashesi University's p
 | `database/` | `schema.sql`, `seed.sql`, `app_user.sql`, `uarms_backup.sql`, ERD (PNG, PDF, source) |
 | `include/` | C++ header files (`.h`) and `db_config.example.h` |
 | `src/` | C++ source files (`.cpp`) |
-| `tests/` | Test programs, for example `db_smoke_test.cpp` |
+| `tests/` | Test programs, for example `DbSmokeTest.h` (checks the database connection) |
 
 ## Design contract
 
@@ -29,21 +29,17 @@ Table and column names for the C++ code are in `docs/database_notes.md`.
 
 ## Setup
 
-1. Install MySQL Server (8.x) and MySQL Workbench.
-2. Create the database by running these from the `database/` folder:
-   ```
-   mysql -u root -p < schema.sql
-   mysql -u root -p < seed.sql
-   mysql -u root -p < app_user.sql
-   ```
-   `app_user.sql` creates the `uarms_app` account the program uses. Change `change_me` to your own password first. To restore everything in one step instead: `mysql -u root -p < uarms_backup.sql`.
-3. Copy `include/db_config.example.h` to `include/db_config.h` and enter your MySQL host, user and password. `db_config.h` is ignored by Git and must never be committed.
-4. Install **MySQL Connector/C++ 8.x** (JDBC API) from dev.mysql.com.
-   - **Visual Studio:** Project > Properties > C++ > General > Additional Include Directories: add the connector `include` folder and this repo's `include/`. Linker > General > Additional Library Directories: add the connector `lib64/vs14` folder. Linker > Input: add `mysqlcppconn.lib`. Language standard: **C++17**. Copy `mysqlcppconn-*.dll` next to the .exe.
-   - **g++ (Linux/Mac):** `g++ -std=c++17 -Iinclude src/*.cpp -lmysqlcppconn`
-5. Check the connection: build `tests/db_smoke_test.cpp` together with `src/DatabaseManager.cpp`. It should print `connected` and `login ok, role=ADMIN`.
+1. Install **XAMPP** and start **MySQL** (and Apache for phpMyAdmin) in the XAMPP Control Panel.
 
-Demo logins (from `seed.sql`): `admin1`/`admin123`, `kmensah`/`faculty123`, `s2024001`/`student123`.
+2. Create the database. Open `http://localhost/phpmyadmin`, click **Import** (without selecting a database) and import, in this order: `database/schema.sql`, then `database/seed.sql` for test data. Optional: `database/app_user.sql` creates a limited `uarms_app` account (change `change_me` first). To restore everything on another computer in one step, import `database/uarms_backup.sql` instead.
+
+3. Copy `include/db_config.example.h` to `include/db_config.h` and enter your own MySQL host, user and password (XAMPP default: `root` with an empty password). `db_config.h` is ignored by Git and must never be committed.
+
+4. Build the project in Visual Studio (Week 11 lecture setup): project type **CLR Empty Project (.NET Framework)**, Linker > System > SubSystem = **Windows**, Linker > Advanced > Entry Point = **main**. Add a reference to `MySql.Data.dll` (Solution Explorer > References > Add Reference > Browse). Add this repo's `include/` folder under C/C++ > General > Additional Include Directories.
+
+5. Check the connection: add `src/DatabaseManager.cpp` to the project and run `MessageBox::Show(DbSmokeTest::Run());` (from `tests/DbSmokeTest.h`). It should show `connected` and `login ok, role=ADMIN`.
+
+Demo logins (from seed.sql): admin1/admin123, kmensah/faculty123, s2024001/student123. Table and column names for the team are in `docs/database_notes.md`.
 
 ## Team workflow
 
