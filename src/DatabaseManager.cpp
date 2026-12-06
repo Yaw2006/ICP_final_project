@@ -1,113 +1,161 @@
 /**
  * @file    DatabaseManager.cpp
- * @brief   Implementation of DatabaseManager (see header for usage).
+ * @brief   Implementation of DbParams and DatabaseManager (see header for usage).
  * @author  Hariel (Person 2)
  */
 #include "DatabaseManager.h"
 
-#include <mysql_driver.h>
-#include <cppconn/prepared_statement.h>
-#include <cppconn/statement.h>
-#include <cppconn/exception.h>
-
-DatabaseManager& DatabaseManager::instance() {
-    static DatabaseManager singleton;          // created on first use
-    return singleton;
+// ---------------------------------------------------------------- DbParams
+DbParams::DbParams() {
+    items_ = gcnew List<MySqlParameter^>();
 }
 
-DatabaseManager::~DatabaseManager() { disconnect(); }
-
-void DatabaseManager::remember(const std::string& msg, int code) {
-    lastError_ = msg;
-    lastErrorCode_ = code;
+DbParams^ DbParams::Add(String^ name, Object^ value) {
+    Object^ v = value;
+    if (v == nullptr) v = DBNull::Value;          // nullptr -> SQL NULL
+    items_->Add(gcnew MySqlParameter(name, v));
+    return this;
 }
 
-bool DatabaseManager::connect(const DbConfig& cfg) {
+// --------------------------------------------------------- DatabaseManager
+DatabaseManager::DatabaseManager() {
+    conn_ = nullptr;
+    tx_ = nullptr;
+    lastError_ = "";
+    lastErrorCode_ = 0;
+    lastInsertId_ = 0;
+}
+
+void DatabaseManager::ClearError() {
+    lastError_ = "";
+    lastErrorCode_ = 0;
+}
+
+void DatabaseManager::Remember(Exception^ ex) {
+    lastError_ = ex->Message;
+    MySqlException^ me = dynamic_cast<MySqlException^>(ex);
+    lastErrorCode_ = (me != nullptr) ? me->Number : -1;   // 1451 = FK restrict, 1062 = duplicate
+}
+
+bool DatabaseManager::Connect() {
     try {
-        sql::mysql::MySQL_Driver* driver = sql::mysql::get_mysql_driver_instance();
-        conn_.reset(driver->connect(cfg.host, cfg.user, cfg.password));
-        conn_->setSchema(cfg.schema);
-        remember("", 0);
+        Disconnect();
+        // Same settings as the lecture's connection string, built safely.
+        MySqlConnectionStringBuilder^ sb = gcnew MySqlConnectionStringBuilder();
+        sb->Server   = gcnew String(UARMS_DB_HOST);
+        sb->Port     = (unsigned int)UARMS_DB_PORT;
+        sb->UserID   = gcnew String(UARMS_DB_USER);
+        sb->Password = gcnew String(UARMS_DB_PASSWORD);
+        sb->Database = gcnew String(UARMS_DB_SCHEMA);
+
+        conn_ = gcnew MySqlConnection(sb->ConnectionString);
+        conn_->Open();
+        ClearError();
         return true;
-    } catch (sql::SQLException& e) {
-        conn_.reset();
-        remember(e.what(), e.getErrorCode());
+    }
+    catch (Exception^ ex) {
+        conn_ = nullptr;
+        Remember(ex);
         return false;
     }
 }
 
-void DatabaseManager::disconnect() {
-    if (conn_) {
-        try { conn_->close(); } catch (...) {}
-        conn_.reset();
-    }
-}
-
-bool DatabaseManager::isConnected() const {
-    return conn_ && !conn_->isClosed();
-}
-
-/** Binds each Param to its "?" placeholder (1-based index) using the matching setter. */
-template <class PS>
-void DatabaseManager::bindAll(PS& ps, const std::vector<Param>& params) {
-    for (std::size_t i = 0; i < params.size(); ++i) {
-        const int idx = static_cast<int>(i) + 1;
-        const Param& p = params[i];
-        if      (std::holds_alternative<std::nullptr_t>(p)) ps.setNull(idx, 0);
-        else if (std::holds_alternative<std::int64_t>(p))   ps.setInt64(idx, std::get<std::int64_t>(p));
-        else if (std::holds_alternative<double>(p))         ps.setDouble(idx, std::get<double>(p));
-        else                                                ps.setString(idx, std::get<std::string>(p));
-    }
-}
-
-int DatabaseManager::execute(const std::string& sql, const std::vector<Param>& params) {
-    if (!isConnected()) { remember("Not connected to database", -1); return -1; }
+void DatabaseManager::Disconnect() {
     try {
-        std::unique_ptr<sql::PreparedStatement> ps(conn_->prepareStatement(sql));
-        bindAll(*ps, params);
-        int affected = ps->executeUpdate();
-        remember("", 0);
+        if (tx_ != nullptr) { tx_->Rollback(); tx_ = nullptr; }   // never leave work half-done
+        if (conn_ != nullptr) { conn_->Close(); }
+    }
+    catch (Exception^) { /* closing must never throw */ }
+    conn_ = nullptr;
+}
+
+bool DatabaseManager::IsConnected() {
+    return conn_ != nullptr && conn_->State == ConnectionState::Open;
+}
+
+/** Builds a command on the open connection and attaches @parameters and the active transaction. */
+MySqlCommand^ DatabaseManager::MakeCommand(String^ sql, DbParams^ params) {
+    MySqlCommand^ cmd = gcnew MySqlCommand(sql, conn_);
+    if (tx_ != nullptr) cmd->Transaction = tx_;
+    if (params != nullptr) {
+        for each (MySqlParameter^ p in params->Items)
+            cmd->Parameters->Add(p);
+    }
+    return cmd;
+}
+
+int DatabaseManager::Execute(String^ sql, DbParams^ params) {
+    if (!IsConnected()) { lastError_ = "Not connected to database"; lastErrorCode_ = -1; return -1; }
+    try {
+        MySqlCommand^ cmd = MakeCommand(sql, params);
+        int affected = cmd->ExecuteNonQuery();
+        lastInsertId_ = cmd->LastInsertedId;
+        ClearError();
         return affected;
-    } catch (sql::SQLException& e) {
-        remember(e.what(), e.getErrorCode());   // e.g. 1451 = FK restrict, 1062 = duplicate
+    }
+    catch (Exception^ ex) {
+        Remember(ex);
         return -1;
     }
 }
+int DatabaseManager::Execute(String^ sql) { return Execute(sql, nullptr); }
 
-std::unique_ptr<sql::ResultSet> DatabaseManager::query(const std::string& sql,
-                                                       const std::vector<Param>& params) {
-    if (!isConnected()) { remember("Not connected to database", -1); return nullptr; }
+DataTable^ DatabaseManager::Query(String^ sql, DbParams^ params) {
+    if (!IsConnected()) { lastError_ = "Not connected to database"; lastErrorCode_ = -1; return nullptr; }
     try {
-        std::unique_ptr<sql::PreparedStatement> ps(conn_->prepareStatement(sql));
-        bindAll(*ps, params);
-        std::unique_ptr<sql::ResultSet> rs(ps->executeQuery());  // rs outlives ps safely
-        remember("", 0);
-        return rs;
-    } catch (sql::SQLException& e) {
-        remember(e.what(), e.getErrorCode());
+        MySqlCommand^ cmd = MakeCommand(sql, params);
+        MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(cmd);
+        DataTable^ table = gcnew DataTable();
+        adapter->Fill(table);
+        ClearError();
+        return table;
+    }
+    catch (Exception^ ex) {
+        Remember(ex);
         return nullptr;
     }
 }
+DataTable^ DatabaseManager::Query(String^ sql) { return Query(sql, nullptr); }
 
-std::uint64_t DatabaseManager::lastInsertId() {
-    auto rs = query("SELECT LAST_INSERT_ID()");
-    return (rs && rs->next()) ? rs->getUInt64(1) : 0;
+Object^ DatabaseManager::ExecuteScalar(String^ sql, DbParams^ params) {
+    if (!IsConnected()) { lastError_ = "Not connected to database"; lastErrorCode_ = -1; return nullptr; }
+    try {
+        MySqlCommand^ cmd = MakeCommand(sql, params);
+        Object^ result = cmd->ExecuteScalar();
+        ClearError();
+        return result;
+    }
+    catch (Exception^ ex) {
+        Remember(ex);
+        return nullptr;
+    }
+}
+Object^ DatabaseManager::ExecuteScalar(String^ sql) { return ExecuteScalar(sql, nullptr); }
+
+bool DatabaseManager::BeginTransaction() {
+    if (!IsConnected()) { lastError_ = "Not connected to database"; lastErrorCode_ = -1; return false; }
+    try { tx_ = conn_->BeginTransaction(); ClearError(); return true; }
+    catch (Exception^ ex) { Remember(ex); return false; }
 }
 
-bool DatabaseManager::beginTransaction() {
-    try { conn_->setAutoCommit(false); return true; }
-    catch (sql::SQLException& e) { remember(e.what(), e.getErrorCode()); return false; }
-}
-bool DatabaseManager::commit() {
-    try { conn_->commit(); conn_->setAutoCommit(true); return true; }
-    catch (sql::SQLException& e) { remember(e.what(), e.getErrorCode()); return false; }
-}
-bool DatabaseManager::rollback() {
-    try { conn_->rollback(); conn_->setAutoCommit(true); return true; }
-    catch (sql::SQLException& e) { remember(e.what(), e.getErrorCode()); return false; }
+bool DatabaseManager::Commit() {
+    if (tx_ == nullptr) return false;
+    try { tx_->Commit(); tx_ = nullptr; ClearError(); return true; }
+    catch (Exception^ ex) { Remember(ex); return false; }
 }
 
-std::string DatabaseManager::hashPassword(const std::string& plain) {
-    auto rs = query("SELECT SHA2(?, 256)", {Param(plain)});
-    return (rs && rs->next()) ? std::string(rs->getString(1)) : std::string();
+bool DatabaseManager::Rollback() {
+    if (tx_ == nullptr) return false;
+    try { tx_->Rollback(); tx_ = nullptr; ClearError(); return true; }
+    catch (Exception^ ex) { Remember(ex); return false; }
+}
+
+String^ DatabaseManager::HashPassword(String^ plain) {
+    DbParams^ p = gcnew DbParams();
+    p->Add("@p", plain);
+    Object^ o = ExecuteScalar("SELECT SHA2(@p, 256)", p);
+    if (o == nullptr) return String::Empty;
+    array<Byte>^ bytes = dynamic_cast<array<Byte>^>(o);   // some driver versions return bytes
+    if (bytes != nullptr) return System::Text::Encoding::UTF8->GetString(bytes);
+    return o->ToString();
 }
