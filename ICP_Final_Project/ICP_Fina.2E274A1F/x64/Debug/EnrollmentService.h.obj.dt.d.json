@@ -1,0 +1,15 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\enrollmentservice.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\databasemanager.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\db_config.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\enrollment.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\grade.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\src\\databasemanager.cpp",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\databasemanager.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\db_config.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}
