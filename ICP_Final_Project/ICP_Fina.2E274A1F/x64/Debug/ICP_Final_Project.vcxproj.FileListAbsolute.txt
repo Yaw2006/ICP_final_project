@@ -1,0 +1,6 @@
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\x64\Debug\mysql.data.dll
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\ICP_Fina.2E274A1F\x64\Debug\ICP_Final_Project.vcxproj.AssemblyReference.cache
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\ICP_Fina.2E274A1F\x64\Debug\ICP_Fina.61F3A947.Up2Date
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\ICP_Fina.2E274A1F\x64\Debug\ICPFinalProject.LoginForm.resources
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\ICP_Fina.2E274A1F\x64\Debug\ICP_Final_Project.vcxproj.GenerateResource.cache
+C:\Users\james\OneDrive\Desktop\JAMES_SCHOOL\2627 ACADEMIC YEAR\SEMESTER 1\Intermediate Programming\Final Project\ICP_final_project\ICP_Final_Project\ICP_Fina.2E274A1F\x64\Debug\ICPFinalProject.MainForm.resources

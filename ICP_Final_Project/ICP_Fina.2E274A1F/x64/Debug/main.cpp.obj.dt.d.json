@@ -1,0 +1,31 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\src\\main.cpp",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\src\\loginform.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\databasemanager.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\db_config.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\authservice.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\person.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\student.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\faculty.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\adminstaff.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\useraccount.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\mainform.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\academicservice.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\department.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\programme.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\course.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\semester.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\enrollmentservice.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\enrollment.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\grade.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\billingservice.h",
+            "c:\\users\\james\\onedrive\\desktop\\james_school\\2627 academic year\\semester 1\\intermediate programming\\final project\\icp_final_project\\include\\fee.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

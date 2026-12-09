@@ -1,0 +1,452 @@
+  ICPFinalProject.MainForm.resources - Embedded, ContainedInManifestFile, 
+  ICPFinalProject.LoginForm.resources - Embedded, ContainedInManifestFile, 
+ImageRuntimeVersion: v4.0.30319
+Assembly ICP_Final_Project, Version=0.0.*, Culture=Invariant Language (Invariant Country): 
+	hash=SHA1, flags=PublicKey
+Assembly mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly MySql.Data, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d: 
+	hash=None, flags=None
+Assembly System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a: 
+	hash=None, flags=None
+Assembly System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Class DbParams: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.Collections.Generic.List`1[MySql.Data.MySqlClient.MySqlParameter] Items 'get ' : 
+  Methods:
+    Add(String, Object): PrivateScope, Public, HideBySig
+    get_Items(): PrivateScope, Public, HideBySig, SpecialName
+Class DatabaseManager: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  Properties:
+    Int32 LastErrorCode 'get ' : 
+    System.String LastError 'get ' : 
+    Int64 LastInsertId 'get ' : 
+    DatabaseManager Instance 'get ' : 
+  Methods:
+    get_Instance(): PrivateScope, Public, Static, HideBySig, SpecialName
+    Connect(): PrivateScope, Public, HideBySig
+    Disconnect(): PrivateScope, Public, HideBySig
+    IsConnected(): PrivateScope, Public, HideBySig
+    Execute(String): PrivateScope, Public, HideBySig
+    Execute(String, DbParams): PrivateScope, Public, HideBySig
+    Query(String): PrivateScope, Public, HideBySig
+    Query(String, DbParams): PrivateScope, Public, HideBySig
+    ExecuteScalar(String): PrivateScope, Public, HideBySig
+    ExecuteScalar(String, DbParams): PrivateScope, Public, HideBySig
+    get_LastInsertId(): PrivateScope, Public, HideBySig, SpecialName
+    BeginTransaction(): PrivateScope, Public, HideBySig
+    Commit(): PrivateScope, Public, HideBySig
+    Rollback(): PrivateScope, Public, HideBySig
+    HashPassword(String): PrivateScope, Public, HideBySig
+    get_LastError(): PrivateScope, Public, HideBySig, SpecialName
+    get_LastErrorCode(): PrivateScope, Public, HideBySig, SpecialName
+Class UserAccount: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, Int32, System.String, System.String, System.String, Boolean, System.DateTime): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime CreatedAt 'get set' : 
+    Boolean IsActive 'get set' : 
+    System.String Role 'get set' : 
+    System.String PasswordHash 'get set' : 
+    System.String Username 'get set' : 
+    Int32 PersonId 'get set' : 
+    Int32 AccountId 'get set' : 
+  Methods:
+    get_AccountId(): PrivateScope, Public, HideBySig, SpecialName
+    set_AccountId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_PersonId(): PrivateScope, Public, HideBySig, SpecialName
+    set_PersonId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Username(): PrivateScope, Public, HideBySig, SpecialName
+    set_Username(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PasswordHash(): PrivateScope, Public, HideBySig, SpecialName
+    set_PasswordHash(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Role(): PrivateScope, Public, HideBySig, SpecialName
+    set_Role(String): PrivateScope, Public, HideBySig, SpecialName
+    get_IsActive(): PrivateScope, Public, HideBySig, SpecialName
+    set_IsActive(Boolean(HasFieldMarshal)): PrivateScope, Public, HideBySig, SpecialName
+    get_CreatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    HasRole(String): PrivateScope, Public, HideBySig
+    IsStudent(): PrivateScope, Public, HideBySig
+    IsFaculty(): PrivateScope, Public, HideBySig
+    IsAdmin(): PrivateScope, Public, HideBySig
+    IsSysAdmin(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Department: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, System.String, System.Nullable`1[System.Int32]): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Boolean HasHeadFaculty 'get ' : 
+    System.Nullable`1[System.Int32] HeadFacultyId 'get set' : 
+    System.String Name 'get set' : 
+    Int32 DeptId 'get set' : 
+  Methods:
+    get_DeptId(): PrivateScope, Public, HideBySig, SpecialName
+    set_DeptId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Name(): PrivateScope, Public, HideBySig, SpecialName
+    set_Name(String): PrivateScope, Public, HideBySig, SpecialName
+    get_HeadFacultyId(): PrivateScope, Public, HideBySig, SpecialName
+    set_HeadFacultyId(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_HasHeadFaculty(): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Programme: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, Int32, System.String, Int32, Int32): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Int32 DurationYears 'get set' : 
+    Int32 RequiredCredits 'get set' : 
+    System.String Name 'get set' : 
+    Int32 DeptId 'get set' : 
+    Int32 ProgrammeId 'get set' : 
+  Methods:
+    get_ProgrammeId(): PrivateScope, Public, HideBySig, SpecialName
+    set_ProgrammeId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_DeptId(): PrivateScope, Public, HideBySig, SpecialName
+    set_DeptId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Name(): PrivateScope, Public, HideBySig, SpecialName
+    set_Name(String): PrivateScope, Public, HideBySig, SpecialName
+    get_RequiredCredits(): PrivateScope, Public, HideBySig, SpecialName
+    set_RequiredCredits(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_DurationYears(): PrivateScope, Public, HideBySig, SpecialName
+    set_DurationYears(Int32): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Course: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(System.String, System.String, Int32, Int32, Int32, System.Nullable`1[System.Int32], Boolean): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Boolean HasAssignedFaculty 'get ' : 
+    Boolean IsActive 'get set' : 
+    System.Nullable`1[System.Int32] FacultyId 'get set' : 
+    Int32 DeptId 'get set' : 
+    Int32 Level 'get set' : 
+    Int32 CreditHours 'get set' : 
+    System.String Title 'get set' : 
+    System.String CourseCode 'get set' : 
+  Methods:
+    get_CourseCode(): PrivateScope, Public, HideBySig, SpecialName
+    set_CourseCode(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Title(): PrivateScope, Public, HideBySig, SpecialName
+    set_Title(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CreditHours(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreditHours(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Level(): PrivateScope, Public, HideBySig, SpecialName
+    set_Level(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_DeptId(): PrivateScope, Public, HideBySig, SpecialName
+    set_DeptId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_FacultyId(): PrivateScope, Public, HideBySig, SpecialName
+    set_FacultyId(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_IsActive(): PrivateScope, Public, HideBySig, SpecialName
+    set_IsActive(Boolean(HasFieldMarshal)): PrivateScope, Public, HideBySig, SpecialName
+    get_HasAssignedFaculty(): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Semester: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, System.String, Int32, Int32, Boolean): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Boolean IsRegistrationOpen 'get set' : 
+    Int32 MaxCredits 'get set' : 
+    Int32 Term 'get set' : 
+    System.String AcademicYear 'get set' : 
+    Int32 SemesterId 'get set' : 
+  Methods:
+    get_SemesterId(): PrivateScope, Public, HideBySig, SpecialName
+    set_SemesterId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_AcademicYear(): PrivateScope, Public, HideBySig, SpecialName
+    set_AcademicYear(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Term(): PrivateScope, Public, HideBySig, SpecialName
+    set_Term(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_MaxCredits(): PrivateScope, Public, HideBySig, SpecialName
+    set_MaxCredits(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_IsRegistrationOpen(): PrivateScope, Public, HideBySig, SpecialName
+    set_IsRegistrationOpen(Boolean(HasFieldMarshal)): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class AcademicService: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(DatabaseManager): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    DatabaseManager Db 'get ' : 
+  Methods:
+    get_Db(): PrivateScope, Public, HideBySig, SpecialName
+    GetAllDepartments(): PrivateScope, Public, HideBySig
+    GetDepartmentById(Int32): PrivateScope, Public, HideBySig
+    InsertDepartment(Department): PrivateScope, Public, HideBySig
+    UpdateDepartment(Department): PrivateScope, Public, HideBySig
+    DeleteDepartment(Int32): PrivateScope, Public, HideBySig
+    GetAllProgrammes(): PrivateScope, Public, HideBySig
+    GetProgrammeById(Int32): PrivateScope, Public, HideBySig
+    InsertProgramme(Programme): PrivateScope, Public, HideBySig
+    UpdateProgramme(Programme): PrivateScope, Public, HideBySig
+    DeleteProgramme(Int32): PrivateScope, Public, HideBySig
+    GetAllCourses(): PrivateScope, Public, HideBySig
+    GetCourseByCode(String): PrivateScope, Public, HideBySig
+    InsertCourse(Course): PrivateScope, Public, HideBySig
+    UpdateCourse(Course): PrivateScope, Public, HideBySig
+    DeactivateCourse(String): PrivateScope, Public, HideBySig
+    DeleteCourse(String): PrivateScope, Public, HideBySig
+    GetAllSemesters(): PrivateScope, Public, HideBySig
+    GetSemesterById(Int32): PrivateScope, Public, HideBySig
+    InsertSemester(Semester): PrivateScope, Public, HideBySig
+    UpdateSemester(Semester): PrivateScope, Public, HideBySig
+    GetCoursePrerequisites(String): PrivateScope, Public, HideBySig
+    GetProgrammeCourses(Int32): PrivateScope, Public, HideBySig
+Class Enrollment: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, Int32, System.String, Int32, System.String, System.DateTime): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime RegisteredOn 'get set' : 
+    System.String Status 'get set' : 
+    Int32 SemesterId 'get set' : 
+    System.String CourseCode 'get set' : 
+    Int32 StudentId 'get set' : 
+    Int32 EnrollmentId 'get set' : 
+  Methods:
+    get_EnrollmentId(): PrivateScope, Public, HideBySig, SpecialName
+    set_EnrollmentId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_StudentId(): PrivateScope, Public, HideBySig, SpecialName
+    set_StudentId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CourseCode(): PrivateScope, Public, HideBySig, SpecialName
+    set_CourseCode(String): PrivateScope, Public, HideBySig, SpecialName
+    get_SemesterId(): PrivateScope, Public, HideBySig, SpecialName
+    set_SemesterId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Status(): PrivateScope, Public, HideBySig, SpecialName
+    set_Status(String): PrivateScope, Public, HideBySig, SpecialName
+    get_RegisteredOn(): PrivateScope, Public, HideBySig, SpecialName
+    set_RegisteredOn(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Grade: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, Int32, Double, System.String, Double, System.Nullable`1[System.Int32], System.DateTime): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Boolean HasGrader 'get ' : 
+    System.DateTime GradedAt 'get set' : 
+    System.Nullable`1[System.Int32] GradedBy 'get set' : 
+    Double GradePoint 'get set' : 
+    System.String Letter 'get set' : 
+    Double Score 'get set' : 
+    Int32 EnrollmentId 'get set' : 
+    Int32 GradeId 'get set' : 
+  Methods:
+    get_GradeId(): PrivateScope, Public, HideBySig, SpecialName
+    set_GradeId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_EnrollmentId(): PrivateScope, Public, HideBySig, SpecialName
+    set_EnrollmentId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Score(): PrivateScope, Public, HideBySig, SpecialName
+    set_Score(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_Letter(): PrivateScope, Public, HideBySig, SpecialName
+    set_Letter(String): PrivateScope, Public, HideBySig, SpecialName
+    get_GradePoint(): PrivateScope, Public, HideBySig, SpecialName
+    set_GradePoint(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_GradedBy(): PrivateScope, Public, HideBySig, SpecialName
+    set_GradedBy(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_GradedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_GradedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_HasGrader(): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class EnrollmentService: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(DatabaseManager): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    DatabaseManager Db 'get ' : 
+  Methods:
+    get_Db(): PrivateScope, Public, HideBySig, SpecialName
+    EnrollStudent(Int32, String, Int32, String&): PrivateScope, Public, HideBySig
+    DropEnrollment(Int32, String&): PrivateScope, Public, HideBySig
+    GetEnrollmentsByStudent(Int32): PrivateScope, Public, HideBySig
+    GetEnrollmentsBySemester(Int32): PrivateScope, Public, HideBySig
+    GetCourseRoster(String, Int32): PrivateScope, Public, HideBySig
+    ComputeLetterGrade(Double): PrivateScope, Public, Static, HideBySig
+    ComputeGradePoint(Double): PrivateScope, Public, Static, HideBySig
+    RecordGrade(Int32, Double, Int32, String&): PrivateScope, Public, HideBySig
+    GetGradeByEnrollment(Int32): PrivateScope, Public, HideBySig
+    GetStudentTranscript(Int32): PrivateScope, Public, HideBySig
+    GetStudentSemesterGpa(Int32): PrivateScope, Public, HideBySig
+    GetStudentCgpa(Int32): PrivateScope, Public, HideBySig
+    GetGraduatingCandidates(Int32, Int32): PrivateScope, Public, HideBySig
+Class Fee: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, Int32, Int32, Double, Double, System.Nullable`1[System.DateTime]): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Double Balance 'get ' : 
+    System.Nullable`1[System.DateTime] PaymentDate 'get set' : 
+    Double AmountPaid 'get set' : 
+    Double AmountDue 'get set' : 
+    Int32 SemesterId 'get set' : 
+    Int32 StudentId 'get set' : 
+    Int32 FeeId 'get set' : 
+  Methods:
+    get_FeeId(): PrivateScope, Public, HideBySig, SpecialName
+    set_FeeId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_StudentId(): PrivateScope, Public, HideBySig, SpecialName
+    set_StudentId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_SemesterId(): PrivateScope, Public, HideBySig, SpecialName
+    set_SemesterId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_AmountDue(): PrivateScope, Public, HideBySig, SpecialName
+    set_AmountDue(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_AmountPaid(): PrivateScope, Public, HideBySig, SpecialName
+    set_AmountPaid(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_PaymentDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_PaymentDate(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_Balance(): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class BillingService: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(DatabaseManager): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    DatabaseManager Db 'get ' : 
+  Methods:
+    get_Db(): PrivateScope, Public, HideBySig, SpecialName
+    GetFeesByStudent(Int32): PrivateScope, Public, HideBySig
+    GetFeesBySemester(Int32): PrivateScope, Public, HideBySig
+    GetFeeById(Int32): PrivateScope, Public, HideBySig
+    GetStudentTotalBalance(Int32): PrivateScope, Public, HideBySig
+    GetStudentSemesterBalance(Int32, Int32): PrivateScope, Public, HideBySig
+    CreateFeeRecord(Fee, String&): PrivateScope, Public, HideBySig
+    RecordPayment(Int32, Double, Nullable`1, String&): PrivateScope, Public, HideBySig
+    UpdateFeeAmountDue(Int32, Double, String&): PrivateScope, Public, HideBySig
+    DeleteFeeRecord(Int32, String&): PrivateScope, Public, HideBySig
+Class Person: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, System.String, System.String, System.DateTime, System.String, System.String, System.String, System.String, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String FullName 'get ' : 
+    System.String Nationality 'get set' : 
+    System.String Address 'get set' : 
+    System.String Phone 'get set' : 
+    System.String Email 'get set' : 
+    System.String Gender 'get set' : 
+    System.DateTime DateOfBirth 'get set' : 
+    System.String LastName 'get set' : 
+    System.String FirstName 'get set' : 
+    Int32 PersonId 'get set' : 
+  Methods:
+    get_PersonId(): PrivateScope, Public, HideBySig, SpecialName
+    set_PersonId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_FirstName(): PrivateScope, Public, HideBySig, SpecialName
+    set_FirstName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_LastName(): PrivateScope, Public, HideBySig, SpecialName
+    set_LastName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_DateOfBirth(): PrivateScope, Public, HideBySig, SpecialName
+    set_DateOfBirth(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_Gender(): PrivateScope, Public, HideBySig, SpecialName
+    set_Gender(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Email(): PrivateScope, Public, HideBySig, SpecialName
+    set_Email(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Phone(): PrivateScope, Public, HideBySig, SpecialName
+    set_Phone(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Address(): PrivateScope, Public, HideBySig, SpecialName
+    set_Address(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Nationality(): PrivateScope, Public, HideBySig, SpecialName
+    set_Nationality(String): PrivateScope, Public, HideBySig, SpecialName
+    get_FullName(): PrivateScope, Public, HideBySig, SpecialName
+    GetRoleName(): PrivateScope, Public, Virtual, HideBySig, VtableLayoutMask
+    GetDisplaySummary(): PrivateScope, Public, Virtual, HideBySig, VtableLayoutMask
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Student: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :Person
+    Void .ctor(Int32, System.String, System.String, System.DateTime, System.String, System.String, System.String, System.String, System.String, System.String, Int32, System.DateTime, Int32, System.String, System.String, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String PreviousSchool 'get set' : 
+    System.String GuardianPhone 'get set' : 
+    System.String GuardianName 'get set' : 
+    Int32 YearGroup 'get set' : 
+    System.DateTime AdmissionDate 'get set' : 
+    Int32 ProgrammeId 'get set' : 
+    System.String StudentIndex 'get set' : 
+  Methods:
+    get_StudentIndex(): PrivateScope, Public, HideBySig, SpecialName
+    set_StudentIndex(String): PrivateScope, Public, HideBySig, SpecialName
+    get_ProgrammeId(): PrivateScope, Public, HideBySig, SpecialName
+    set_ProgrammeId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_AdmissionDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_AdmissionDate(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_YearGroup(): PrivateScope, Public, HideBySig, SpecialName
+    set_YearGroup(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_GuardianName(): PrivateScope, Public, HideBySig, SpecialName
+    set_GuardianName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_GuardianPhone(): PrivateScope, Public, HideBySig, SpecialName
+    set_GuardianPhone(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PreviousSchool(): PrivateScope, Public, HideBySig, SpecialName
+    set_PreviousSchool(String): PrivateScope, Public, HideBySig, SpecialName
+    GetRoleName(): PrivateScope, Public, Virtual, HideBySig
+    GetDisplaySummary(): PrivateScope, Public, Virtual, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class Faculty: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, System.String, Int32, System.String, System.String, System.DateTime): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime HireDate 'get set' : 
+    System.String Qualification 'get set' : 
+    System.String AcademicRank 'get set' : 
+    Int32 DeptId 'get set' : 
+    System.String StaffId 'get set' : 
+    Int32 PersonId 'get set' : 
+  Methods:
+    get_PersonId(): PrivateScope, Public, HideBySig, SpecialName
+    set_PersonId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_StaffId(): PrivateScope, Public, HideBySig, SpecialName
+    set_StaffId(String): PrivateScope, Public, HideBySig, SpecialName
+    get_DeptId(): PrivateScope, Public, HideBySig, SpecialName
+    set_DeptId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_AcademicRank(): PrivateScope, Public, HideBySig, SpecialName
+    set_AcademicRank(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Qualification(): PrivateScope, Public, HideBySig, SpecialName
+    set_Qualification(String): PrivateScope, Public, HideBySig, SpecialName
+    get_HireDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_HireDate(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class AdminStaff: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(Int32, System.String, System.String, System.DateTime): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime HireDate 'get set' : 
+    System.String Position 'get set' : 
+    System.String StaffId 'get set' : 
+    Int32 PersonId 'get set' : 
+  Methods:
+    get_PersonId(): PrivateScope, Public, HideBySig, SpecialName
+    set_PersonId(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_StaffId(): PrivateScope, Public, HideBySig, SpecialName
+    set_StaffId(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Position(): PrivateScope, Public, HideBySig, SpecialName
+    set_Position(String): PrivateScope, Public, HideBySig, SpecialName
+    get_HireDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_HireDate(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    GetDisplaySummary(): PrivateScope, Public, HideBySig
+    FromRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class AuthService: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(DatabaseManager): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    DatabaseManager Db 'get ' : 
+  Methods:
+    get_Db(): PrivateScope, Public, HideBySig, SpecialName
+    Login(String, String): PrivateScope, Public, HideBySig
+    GetAccountByUsername(String): PrivateScope, Public, HideBySig
+    SetAccountActive(Int32, Boolean(HasFieldMarshal)): PrivateScope, Public, HideBySig
+    ChangePassword(Int32, String): PrivateScope, Public, HideBySig
+    RegisterStudentAccount(Person, Student, String, String): PrivateScope, Public, HideBySig
+    RegisterFacultyAccount(Person, Faculty, String, String): PrivateScope, Public, HideBySig
+    RegisterAdminStaffAccount(Person, AdminStaff, String, String, String): PrivateScope, Public, HideBySig
+Class ICPFinalProject.MainForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(UserAccount): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class ICPFinalProject.LoginForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    UserAccount LoggedInUser 'get ' : 
+  Methods:
+    get_LoggedInUser(): PrivateScope, Public, HideBySig, SpecialName

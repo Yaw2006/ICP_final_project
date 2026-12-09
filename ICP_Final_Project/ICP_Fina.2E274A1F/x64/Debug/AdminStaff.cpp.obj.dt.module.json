@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "ICP_Fina.2E274A1F\\x64\\Debug\\AdminStaff.obj",
+            "outputs": [
+                "ICP_Fina.2E274A1F\\x64\\Debug\\AdminStaff.cpp.obj.dt.module.json",
+                "ICP_Fina.2E274A1F\\x64\\Debug\\AdminStaff.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
